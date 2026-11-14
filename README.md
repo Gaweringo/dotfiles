@@ -29,6 +29,7 @@ programming_folder = 'P:\..\Programming'
 # Firefox settings to change
 These are in `about:config`
 - `browser.tabs.insertAfterCurrent` so that Ctrl+T opens a new tab next to the current one
+    - In Sideberry change the `Place new tab (general rule)` to `after active tab`
 - `browser.compactmode.show` for more compact UI
 
 ## Things to install that are in config:
