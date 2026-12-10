@@ -16,7 +16,6 @@ vim.keymap.set('n', '<localleader>r', function()
                 local start, _, match = string.find(line, [[run%("(.+)"%)]])
                 if match then
                     table.insert(runs, {
-                        -- label = Snacks.picker.util.align("label", #tostring(#runs), { align = "right" }),
                         label = match,
                         line = i,
                         text = match,
