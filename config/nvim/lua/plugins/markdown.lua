@@ -1,11 +1,12 @@
 return {
   {
     'MeanderingProgrammer/render-markdown.nvim',
-    ft = 'markdown',
+    ft = { 'markdown', 'md', 'AgenticChat' },
     cmd = 'RenderMarkdown',
     opts = {
       completions = { lsp = { enabled = true }, blink = { enabled = true } },
       code = { border = 'thick' },
+      file_types = { 'markdown', 'md', 'AgenticChat' },
     },
     dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-mini/mini.nvim', 'saghen/blink.cmp' },
     keys = {

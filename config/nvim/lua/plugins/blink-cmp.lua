@@ -8,6 +8,9 @@ return {
   ---@module 'blink.cmp'
   ---@type blink.cmp.Config
   opts = {
+    enabled = function ()
+      return not vim.tbl_contains({'AgenticInput'}, vim.bo.filetype)
+    end,
     -- See :h blink-cmp-config-keymap for defining your own keymap
     keymap = {
       preset = 'none',
