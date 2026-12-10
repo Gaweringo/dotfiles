@@ -2,6 +2,12 @@
 -- - kickstart.nvim
 -- - https://youtu.be/skW3clVG5Fo
 
+if vim.g.vscode then
+    require 'options'
+    require 'keymap'
+    return
+end
+
 require 'options'
 require 'autocommands'
 require 'commands'
