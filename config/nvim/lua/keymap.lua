@@ -137,6 +137,13 @@ vim.keymap.set('n', '<C-l>', '<C-w><C-l>', { desc = 'Move focus to the right win
 vim.keymap.set('n', '<C-j>', '<C-w><C-j>', { desc = 'Move focus to the lower window' })
 vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper window' })
 
+------ Multi cursor ------
+-- Maybe remap to esc instead?
+vim.keymap.set({'n', 'x', 'v'}, '<M-s>', function()
+  local mc_ns = vim.api.nvim_create_namespace('nvim.multicursor')
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { desc = 'mcursor-clear' });
+
 ----- diagnostic -------
 -- Show virtual lines for current line (and behave like float -> close when moving away)
 local prev_setting = vim.diagnostic.config()

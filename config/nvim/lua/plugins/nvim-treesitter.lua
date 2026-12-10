@@ -242,8 +242,8 @@ return {
       map_move(']r', '@return.outer', 'next', 'Next Return')
       map_move('[r', '@return.outer', 'previous', 'Previous Return')
 
-      map_move(']C', '@class.outer', 'next_start', 'Next Class')
-      map_move('[C', '@class.outer', 'previous_start', 'Previous Class')
+      map_move(']s', '@class.outer', 'next_start', 'Next class (s)truct')
+      map_move('[s', '@class.outer', 'previous_start', 'Previous class (s)truct')
 
       map_move(']k', '@call.outer', 'next_start', 'Previous call (kall)')
       map_move('[k', '@call.outer', 'previous_start', 'Previous call (kall)')
