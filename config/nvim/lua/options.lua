@@ -176,6 +176,6 @@ if vim.fn.has('wsl') == 1 then
   }
 end
 
-if vim.version().minor == 12 then
+if vim.version().minor == 12 or vim.version().minor == 13 then
   require('vim._core.ui2').enable()
 end
