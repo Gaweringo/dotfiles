@@ -109,7 +109,7 @@ if status is-interactive
     end
 
     function neg
-        nvim . -c Neogit
+        nvim . -c 'Neogit kind=replace'
     end
 
     function dv
