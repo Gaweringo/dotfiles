@@ -21,6 +21,10 @@ return {
     { '<leader>gl', '<cmd>NeogitLogCurrent<cr>', desc = '[g]it [l]og current file' },
     { '<leader>gL', function() require('neogit').action('log', 'log_current', {'--graph', '--decorate'})() end, desc = '[g]it [L]og' },
   },
-  opts = { graph_style = graph_style },
+  ---@type NeogitConfig
+  opts = {
+    graph_style = graph_style,
+    exit_if_last_buf = true,
+  },
   config = true,
 }
