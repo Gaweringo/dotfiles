@@ -1,3 +1,5 @@
+---@module 'diffview'
+
 -- https://www.naseraleisa.com/posts/diff
 local function get_default_branch_name()
   local res = vim
@@ -8,10 +10,15 @@ end
 
 return {
   'dlyongemallo/diffview-plus.nvim',
+  ---@type DiffviewConfig.user
   opts = {
     use_icons = true,
     -- enhanced_diff_hl = true,
     view = {
+      connector_ribbons = {
+        enabled = true,
+        style = "auto",
+      },
       merge_tool = {
         layout = 'diff1_plain',
       },
