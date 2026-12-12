@@ -1,6 +1,6 @@
 return {
   {
-    'rebelot/kanagawa.nvim',
+    'kanagawa-community/neovim',
     lazy = false,
     priority = 1000,
     opts = {
@@ -8,7 +8,16 @@ return {
       -- transparent = true, -- do not set background color
       colors = { theme = {
         wave = { ui = { bg = "none", bg_gutter = "none" } },
+        dragon = { ui = { bg = "none", bg_gutter = "none" } },
       } },
+      overrides = function(colors) -- add/modify highlights
+        local theme = colors.theme
+        return {
+          MCursor = { fg = "#1f1f28", bg = "#ffa066", bold = true },
+          -- Dim gutter background for treesitter-context line numbers
+          TreesitterContextLineNumber = { bg = theme.ui.bg_dim, fg = theme.ui.nontext, italic = true },
+        }
+      end,
     },
     build = ':KanagawaCompile',
     config = function(_, opts)
