@@ -78,6 +78,10 @@ vim.keymap.set('n', 'gM', '<Cmd>vert Man<Cr>', { desc = 'Hover man' })
 -- Search and replace
 vim.keymap.set('n', 'c*', [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left> <Bs>]], { desc = 'Replace word' })
 
+-- Detatch and connect
+vim.keymap.set('n', 'ZD', '<Cmd>detach<CR>', { desc = "detach" })
+vim.keymap.set('n', 'ZC', '<Cmd>connect<CR>', { desc = "connect" })
+
 --- from mini.basics ---
 local map = function(mode, lhs, rhs, opts)
   if lhs == '' then
