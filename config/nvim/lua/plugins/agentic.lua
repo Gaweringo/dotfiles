@@ -30,15 +30,23 @@ return {
     {
       '<leader>aa',
       function()
-        require('agentic').toggle()
+        require('agentic').toggle { focus_prompt = false }
       end,
       mode = { 'n', 'v' },
       desc = 'Toggle AI Chat',
     },
     {
+      '<leader>af',
+      function()
+        require('agentic').open()
+      end,
+      mode = { 'n', 'v' },
+      desc = 'Focus AI Chat',
+    },
+    {
       '<leader>as',
       function()
-        require('agentic').add_selection_or_file_to_context()
+        require('agentic').add_selection_or_file_to_context { focus_prompt = false }
       end,
       mode = { 'n', 'v' },
       desc = 'Send Context to AI',
@@ -52,9 +60,25 @@ return {
       desc = 'New AI Session',
     },
     {
+      '<leader>ar',
+      function()
+        require('agentic').restore_session()
+      end,
+      mode = { 'n', 'v' },
+      desc = 'restore session',
+    },
+    {
+      '<leader>aS',
+      function()
+        require('agentic').select_session()
+      end,
+      mode = { 'n', 'v' },
+      desc = 'Select session',
+    },
+    {
       '<leader>ad',
       function()
-        require('agentic').add_current_line_diagnostics()
+        require('agentic').add_current_line_diagnostics { focus_prompt = false }
       end,
       desc = 'Add current line diagnostic to Agentic',
       mode = { 'n' },
@@ -62,7 +86,7 @@ return {
     {
       '<leader>aD',
       function()
-        require('agentic').add_buffer_diagnostics()
+        require('agentic').add_buffer_diagnostics { focus_prompt = false }
       end,
       desc = 'Add all buffer diagnostics to Agentic',
       mode = { 'n' },
