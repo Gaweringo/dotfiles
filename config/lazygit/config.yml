@@ -1,5 +1,7 @@
 {{#if (is_executable "difft")}}
 git:
-  paging:
-    externalDiffCommand: difft --color=always --display=inline
+  diffRenderers:
+    - command: difft --color=always --display=inline
+      type: extDiff
 {{/if}}
+
