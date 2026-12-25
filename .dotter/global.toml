@@ -100,6 +100,9 @@ depends = ["bin"]
 [surfer.files]
 "config/surfer" = { target = "~/.config/surfer", type = "symbolic", recurse = false }
 
+[pacman.files]
+"config/pacman/makepkg.conf" = "~/.config/pacman/makepkg.conf"
+
 # variables are constants for templated files
 [default.variables]
 

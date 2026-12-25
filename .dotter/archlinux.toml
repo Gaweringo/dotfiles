@@ -1,5 +1,5 @@
 # which packages should be used on this machine
-packages = ["default", "sway", "fish"]
+packages = ["default", "sway", "fish", "ly", "pacman"]
 
 # variables to be substituted in the other toml files
 [variables]
