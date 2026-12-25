@@ -11,12 +11,6 @@ vim.keymap.set({ 'n', 'v' }, '<C-u>', '<C-u>zz', { silent = true, noremap = true
 -- Ctrl-Backspace to delete whole word in insert mode
 vim.keymap.set('i', '<C-BS>', '<C-w>')
 
--- Alt+d/c to delete into the black hole register (yanked from helix)
-vim.keymap.set({ 'n', 'v', 'x' }, '<A-d>', '"_d')
-vim.keymap.set({ 'n', 'v', 'x' }, '<A-D>', '"_D')
-vim.keymap.set({ 'n', 'v', 'x' }, '<A-c>', '"_c')
-vim.keymap.set({ 'n', 'v', 'x' }, '<A-C>', '"_C')
-
 -- Keep selection after indenting with '<' and '>'
 vim.keymap.set('v', '<', '<gv', { noremap = true, silent = true })
 vim.keymap.set('v', '>', '>gv', { noremap = true, silent = true })
