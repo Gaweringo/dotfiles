@@ -17,22 +17,6 @@ vim.keymap.set({ 'n', 'v', 'x' }, '<A-D>', '"_D')
 vim.keymap.set({ 'n', 'v', 'x' }, '<A-c>', '"_c')
 vim.keymap.set({ 'n', 'v', 'x' }, '<A-C>', '"_C')
 
--- Do not jump to next match with *
--- https://www.vim.org/scripts/script.php?script_id=4335
-vim.keymap.set('n', '*', function ()
-  local word = vim.fn.expand('<cword>')
-  vim.fn.setreg('/', word)
-  vim.api.nvim_set_vvar('hlsearch', true)
-  vim.fn.setreg('/', '\\<' .. word .. '\\>')
-  -- local prev_unnamed = vim.fn.getreg('"')
-  -- vim.cmd 'normal! ""yiw'
-  -- local current_cursor_word = vim.fn.getregs('"')
-  -- if current_cursor_word ~= word then
-  --   vim.cmd('normal! n')
-  -- end
-  -- vim.fn.setregs('"', prev_unnamed)
-end, { silent = true, noremap = true })
-
 -- Keep selection after indenting with '<' and '>'
 vim.keymap.set('v', '<', '<gv', { noremap = true, silent = true })
 vim.keymap.set('v', '>', '>gv', { noremap = true, silent = true })
@@ -82,46 +66,6 @@ vim.keymap.set('n', 'c*', [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left> <
 vim.keymap.set('n', 'ZD', '<Cmd>detach<CR>', { desc = "detach" })
 vim.keymap.set('n', 'ZC', '<Cmd>connect<CR>', { desc = "connect" })
 
---- from mini.basics ---
-local map = function(mode, lhs, rhs, opts)
-  if lhs == '' then
-    return
-  end
-  opts = vim.tbl_deep_extend('force', { silent = true }, opts or {})
-  vim.keymap.set(mode, lhs, rhs, opts)
-end
-
--- Move by visible lines. Notes:
--- - Don't map in Operator-pending mode because it severely changes behavior:
---   like `dj` on non-wrapped line will not delete it.
--- - Condition on `v:count == 0` to allow easier use of relative line numbers.
-map({ 'n', 'x' }, 'j', [[v:count == 0 ? 'gj' : 'j']], { expr = true })
-map({ 'n', 'x' }, 'k', [[v:count == 0 ? 'gk' : 'k']], { expr = true })
-
--- Copy/paste with system clipboard
-map({ 'n', 'x' }, 'gy', '"+y', { desc = 'Copy to system clipboard' })
-map('n', 'gp', '"+p', { desc = 'Paste from system clipboard' })
-map('n', 'gP', '"+P', { desc = 'Paste from system clipboard' })
--- - Paste in Visual with `P` to not copy selected text (`:h v_P`)
-map('x', 'gp', '"+P', { desc = 'Paste from system clipboard' })
-
--- Reselect latest changed, put, or yanked text
-map('n', 'gV', '"`[" . strpart(getregtype(), 0, 1) . "`]"', { expr = true, replace_keycodes = false, desc = 'Visually select changed text' })
-
--- Search inside visually highlighted text. Use `silent = false` for it to
--- make effect immediately.
-map('x', 'g/', '<esc>/\\%V', { silent = false, desc = 'Search inside visual selection' })
-
--- Add empty lines before and after cursor line *not* supporting dot-repeat (see mini.basics for dot-repeat version)
-map('n', 'gO', "<Cmd>call append(line('.') - 1, repeat([''], v:count1))<CR>")
-map('n', 'go', "<Cmd>call append(line('.'),     repeat([''], v:count1))<CR>")
-
--- Window resize (respecting `v:count`)
-map('n', '<C-Left>', '"<Cmd>vertical resize -" . v:count1 . "<CR>"', { expr = true, replace_keycodes = false, desc = 'Decrease window width' })
-map('n', '<C-Down>', '"<Cmd>resize -"          . v:count1 . "<CR>"', { expr = true, replace_keycodes = false, desc = 'Decrease window height' })
-map('n', '<C-Up>', '"<Cmd>resize +"          . v:count1 . "<CR>"', { expr = true, replace_keycodes = false, desc = 'Increase window height' })
-map('n', '<C-Right>', '"<Cmd>vertical resize +" . v:count1 . "<CR>"', { expr = true, replace_keycodes = false, desc = 'Increase window width' })
-
 ------ movement ------
 
 -- Tabs
@@ -131,15 +75,6 @@ vim.keymap.set({ 'n', 'v' }, '<C-w><C-l>', ':tabnext<cr>', { desc = 'Next Tab', 
 vim.keymap.set({ 'n', 'v' }, '<C-w><C-h>', ':tabprevious<cr>', { desc = 'Previous tab', silent = true })
 vim.keymap.set({ 'n', 'v' }, '<right>', ':tabnext<cr>', { desc = 'Next Tab', silent = true })
 vim.keymap.set({ 'n', 'v' }, '<left>', ':tabprevious<cr>', { desc = 'Previous tab', silent = true })
-
--- Keybinds to make split navigation easier.
---  Use CTRL+<hjkl> to switch between windows
---
---  See `:help wincmd` for a list of all window commands
-vim.keymap.set('n', '<C-h>', '<C-w><C-h>', { desc = 'Move focus to the left window' })
-vim.keymap.set('n', '<C-l>', '<C-w><C-l>', { desc = 'Move focus to the right window' })
-vim.keymap.set('n', '<C-j>', '<C-w><C-j>', { desc = 'Move focus to the lower window' })
-vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper window' })
 
 ------ Multi cursor ------
 -- Maybe remap to esc instead?
