@@ -60,6 +60,14 @@ return {
       desc = 'New AI Session',
     },
     {
+      '<leader>aN',
+      function()
+        require('agentic').new_session_with_provider()
+      end,
+      mode = { 'n', 'v' },
+      desc = 'New AI Session (with provider)',
+    },
+    {
       '<leader>ar',
       function()
         require('agentic').restore_session()
